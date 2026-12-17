@@ -9,7 +9,12 @@ TEXT = "You're late because I'm the only one in this bed who knows what time it 
 
 def main() -> None:
     assert 1 <= len(TEXT) <= 280
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    if "MAKEFUN_OUTPUT_DIR" in os.environ:
+        output_dir = os.environ["MAKEFUN_OUTPUT_DIR"]
+    elif "OUTPUT_DIR" in os.environ:
+        output_dir = os.environ["OUTPUT_DIR"]
+    else:
+        output_dir = "/output"
     destination = Path(output_dir)
     destination.mkdir(parents=True, exist_ok=True)
     (destination / "entry.txt").write_bytes(TEXT.encode("utf-8"))
